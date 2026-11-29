@@ -8,14 +8,14 @@ The example in `src/index.ts` counts the articles that arrive for each user and 
 
 1. Create a repository from this template ("Use this template" on GitHub), and clone it.
 2. In `package.json`, set `name` (the npm package operators install), `description`, and `repository`. In `src/index.ts`, set the plugin's `id`, `scopes`, `hosts`, `settings`, and `messages`, and write its hooks.
-3. `npm install`, with Node 24.
+3. `pnpm install`, with Node 24 and [pnpm](https://pnpm.io/installation), which runs the version in `package.json`.
 
-| Command          | Does                                                                         |
-| ---------------- | ---------------------------------------------------------------------------- |
-| `npm test`       | The tests, which run hooks as the server does (`@newses/plugin-api/testing`) |
-| `npm run check`  | Lint, typecheck, format check, and the tests                                 |
-| `npm run format` | Format with Prettier                                                         |
-| `npm run build`  | JavaScript and declarations in `dist/`, which is what npm publishes          |
+| Command       | Does                                                                         |
+| ------------- | ---------------------------------------------------------------------------- |
+| `pnpm test`   | The tests, which run hooks as the server does (`@newses/plugin-api/testing`) |
+| `pnpm check`  | Lint, typecheck, format check, and the tests                                 |
+| `pnpm format` | Format with Prettier                                                         |
+| `pnpm build`  | JavaScript and declarations in `dist/`, which is what npm publishes          |
 
 `@newses/plugin-api` and `zod` are peer dependencies, provided by the server: keep them out of `dependencies`, or servers refuse the plugin. Other packages the plugin needs go in `dependencies`.
 
@@ -26,7 +26,7 @@ The plugin's `version` in `src/index.ts` and `package.json` must match; a test c
 The first version is published by hand, as npm configures trusted publishing only for packages that exist:
 
 1. Sign in to npm with two-factor authentication on: `npm login`.
-2. `npm publish --access public` (it checks and builds first).
+2. `pnpm publish --access public` (it checks and builds first).
 3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`.
 
 Every later version:
