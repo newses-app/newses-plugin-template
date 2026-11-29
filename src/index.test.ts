@@ -28,6 +28,12 @@ describe('example plugin', () => {
     expect(plugin.version).toBe(pkg.version);
   });
 
+  it('has every message in every language', () => {
+    const english = Object.keys(plugin.messages?.['en'] ?? {}).sort();
+    for (const [language, messages] of Object.entries(plugin.messages ?? {}))
+      expect(Object.keys(messages).sort(), language).toEqual(english);
+  });
+
   it('counts arrivals and opens the digest with them, in its language', async () => {
     const userStorage = new MemoryStore();
     await runHook(plugin, 'entries.added', added(3), { userStorage });
@@ -38,7 +44,16 @@ describe('example plugin', () => {
     const german = await runHook(plugin, 'digest.compose', digest('de', 'weekly'), {
       userStorage,
     });
-    expect(german.value?.overview).toBe('5 Artikel kamen in den letzten sieben Tagen für dich an.');
+    expect(german.value?.overview).toBe('In der letzten Woche sind 5 Artikel für dich angekommen.');
+    const italian = await runHook(plugin, 'digest.compose', digest('it'), { userStorage });
+    expect(italian.value?.overview).toBe('Da ieri ti sono arrivati 5 articoli.');
+  });
+
+  it('says one article in the singular', async () => {
+    const userStorage = new MemoryStore();
+    await runHook(plugin, 'entries.added', added(1), { userStorage });
+    const spanish = await runHook(plugin, 'digest.compose', digest('es'), { userStorage });
+    expect(spanish.value?.overview).toBe('Desde ayer te llegó 1 artículo.');
   });
 
   it('adds nothing when the user turned the overview off, or nothing arrived', async () => {
