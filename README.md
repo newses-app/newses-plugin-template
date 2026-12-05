@@ -27,12 +27,12 @@ The first version is published by hand, as npm configures trusted publishing onl
 
 1. Sign in to npm with two-factor authentication on: `npm login`.
 2. `pnpm publish --access public` (it checks and builds first).
-3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`.
+3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`, environment `npm`.
 
 Every later version:
 
-1. Raise `version` in `package.json` and `src/index.ts`, and commit.
-2. Tag and push: `git tag v1.2.3 && git push origin main v1.2.3`.
+1. Raise `version` in `package.json` and `src/index.ts`, and commit to `dev`.
+2. Fast-forward `main` to `dev`, then tag `main` and push: `git push origin dev:main && git tag v1.2.3 origin/main && git push origin v1.2.3`.
 
 The Publish workflow checks the tag is the package's version, then checks, builds, and publishes it with provenance, without a stored token.
 
