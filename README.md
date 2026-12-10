@@ -27,7 +27,8 @@ The first version is published by hand, as npm configures trusted publishing onl
 
 1. Sign in to npm with two-factor authentication on: `npm login`.
 2. `pnpm publish --access public` (it checks and builds first).
-3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`, environment `npm`.
+3. On npmjs.com, in the package's settings, add a trusted publisher: GitHub Actions, this repository, workflow `publish.yml`, environment `npm`, with `npm publish` among its allowed actions (else the workflow's publish fails with a 404). Then, under publishing access, require two-factor authentication and disallow tokens: trusted publishing is not a token, so it still publishes.
+4. On GitHub, in the repository's settings, create the `npm` environment, and limit its deployment branches and tags to the tag `v*`.
 
 Every later version:
 
