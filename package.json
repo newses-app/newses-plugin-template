@@ -36,18 +36,18 @@
     "prepack": "tsc -p tsconfig.build.json"
   },
   "peerDependencies": {
-    "@newses/plugin-api": "^0.1.5",
+    "@newses/plugin-api": "^0.1.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@newses/plugin-api": "^0.1.5",
+    "@newses/plugin-api": "^0.1.6",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2",
     "zod": "^4.6.7"
   }
